@@ -5,9 +5,12 @@
   "port": 3000,
   "build": {
     "buildEnv": {
-      "RAILPACK_NODE_VERSION": "16",
+      "RAILPACK_NODE_VERSION": "22",
       "RAILPACK_SPA_OUTPUT_DIR": "dist"
     }
   },
-  "healthcheck": { "path": "/", "timeoutSeconds": 30 }
+  "healthcheck": {
+    "path": "/",
+    "timeoutSeconds": 30
+  }
 }
