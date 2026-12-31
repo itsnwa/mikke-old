@@ -15,6 +15,28 @@ const editing = ref<string | null>(null)
 const editName = ref('')
 const confirming = ref<'restart' | 'clear' | null>(null)
 
+// Build stamp + screen measurements, shown when the footer is tapped.
+const build = __BUILD_TIME__
+const info = ref('')
+function toggleInfo() {
+  if (info.value) return (info.value = '')
+  const probe = document.createElement('div')
+  probe.style.cssText =
+    'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)'
+  document.body.appendChild(probe)
+  const cs = getComputedStyle(probe)
+  const app = document.getElementById('app')!.getBoundingClientRect()
+  info.value = [
+    `inner ${innerWidth}×${innerHeight}  screen ${screen.width}×${screen.height}`,
+    `visual ${Math.round(visualViewport?.height ?? 0)}  client ${document.documentElement.clientHeight}`,
+    `safe top ${cs.paddingTop}  bottom ${cs.paddingBottom}`,
+    `--app-h ${getComputedStyle(document.documentElement).getPropertyValue('--app-h')}  #app ${Math.round(app.height)}`,
+    `standalone ${matchMedia('(display-mode: standalone)').matches}/${(navigator as { standalone?: boolean }).standalone}`,
+    `sw ${navigator.serviceWorker?.controller ? 'yes' : 'no'}  dpr ${devicePixelRatio}`,
+  ].join('\n')
+  probe.remove()
+}
+
 watch(
   () => props.open,
   (open) => {
@@ -190,6 +212,8 @@ function dragEnd() {
     <button v-if="g.players.value.length" class="btn block primary done" @click="emit('close')">
       {{ g.started.value ? 'Done' : 'Start game' }}
     </button>
+    <button class="build" @click="toggleInfo">Mikke · {{ build }}</button>
+    <pre v-if="info" class="info">{{ info }}</pre>
   </Sheet>
 </template>
 
@@ -323,5 +347,20 @@ input::placeholder {
 }
 .done {
   margin-top: 8px;
+}
+.build {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 6px;
+  font-size: 11px;
+  color: var(--faint);
+}
+.info {
+  font: 11px/1.5 ui-monospace, Menlo, monospace;
+  color: var(--dim);
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
 }
 </style>
