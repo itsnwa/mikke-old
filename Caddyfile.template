@@ -1,0 +1,55 @@
+# Railpack's default Node SPA Caddyfile, plus cache headers.
+# Railpack uses this file instead of its own; {{.DIST_DIR}} is filled in at build time.
+# https://github.com/railwayapp/railpack/blob/main/core/providers/node/Caddyfile.template
+
+# global options
+{
+	admin off
+	persist_config off
+	auto_https off
+
+	log {
+		format json
+	}
+
+	servers {
+		trusted_proxies static private_ranges 100.0.0.0/8
+	}
+}
+
+:{$PORT:80} {
+	log {
+		format json
+	}
+
+	respond /health 200
+
+	header {
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	# The service worker, its imports, the manifest and the page must always be
+	# revalidated, or Cloudflare and browsers keep serving old versions and
+	# installed apps never update.
+	@revalidate path / /index.html /service-worker.js /sw-cleanup.js /manifest.webmanifest
+	header @revalidate Cache-Control "no-cache"
+
+	# Files with a content hash in their name never change.
+	@immutable path /assets/* /workbox-*.js
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	root * {{.DIST_DIR}}
+
+	file_server {
+		hide .git
+		hide .env*
+	}
+
+	encode {
+		gzip
+		zstd
+	}
+
+	try_files {path} {path}.html {path}/index.html{{if .IndexFallback}} /index.html{{end}}
+}
