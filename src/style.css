@@ -34,16 +34,15 @@ body {
   overscroll-behavior: none;
 }
 
-/* No overflow: hidden on html/body: it applies to the whole window, and iOS
-   home-screen apps can report a window shorter than the screen, which cut off
-   the bottom. Everything sits in fixed boxes sized by --app-h instead, so
-   there is nothing to scroll, and #app does the clipping. */
+/* Status bar style is "black" (index.html): with "black-translucent", iOS
+   home-screen apps get a web view that starts under the status bar but is
+   still short by its height, leaving a black strip at the bottom. */
 body {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: var(--app-h, 100%);
+  height: 100%;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -72,7 +71,7 @@ button {
   top: 0;
   left: 0;
   right: 0;
-  height: var(--app-h, 100%);
+  height: 100%;
   overflow: hidden;
 }
 

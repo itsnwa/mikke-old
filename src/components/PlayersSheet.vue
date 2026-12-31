@@ -30,7 +30,7 @@ function toggleInfo() {
     `inner ${innerWidth}×${innerHeight}  screen ${screen.width}×${screen.height}`,
     `visual ${Math.round(visualViewport?.height ?? 0)}  client ${document.documentElement.clientHeight}`,
     `safe top ${cs.paddingTop}  bottom ${cs.paddingBottom}`,
-    `--app-h ${getComputedStyle(document.documentElement).getPropertyValue('--app-h')}  #app ${Math.round(app.height)}`,
+    `#app ${Math.round(app.height)}`,
     `standalone ${matchMedia('(display-mode: standalone)').matches}/${(navigator as { standalone?: boolean }).standalone}`,
     `sw ${navigator.serviceWorker?.controller ? 'yes' : 'no'}  dpr ${devicePixelRatio}`,
   ].join('\n')

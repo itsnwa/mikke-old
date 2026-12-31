@@ -97,7 +97,7 @@ function next() {
   top: 0;
   left: 0;
   right: 0;
-  height: var(--app-h, 100%);
+  height: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
