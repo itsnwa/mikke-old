@@ -31,13 +31,19 @@ body {
   font: 16px/1.35 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
-  overflow: hidden;
   overscroll-behavior: none;
 }
 
+/* No overflow: hidden on html/body: it applies to the whole window, and iOS
+   home-screen apps can report a window shorter than the screen, which cut off
+   the bottom. Everything sits in fixed boxes sized by --app-h instead, so
+   there is nothing to scroll, and #app does the clipping. */
 body {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--app-h, 100%);
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -67,6 +73,7 @@ button {
   left: 0;
   right: 0;
   height: var(--app-h, 100%);
+  overflow: hidden;
 }
 
 .btn {
