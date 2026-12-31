@@ -94,7 +94,11 @@ function next() {
 <style scoped>
 .app {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--app-h, 100%);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   padding-top: var(--safe-top);

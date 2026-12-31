@@ -64,13 +64,13 @@ function up() {
 
 <style scoped>
 .scrim {
-  position: fixed;
+  position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
   z-index: 40;
 }
 .sheet {
-  position: fixed;
+  position: absolute;
   left: 0;
   right: 0;
   bottom: 0;

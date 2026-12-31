@@ -41,7 +41,7 @@ const winner = computed(() => g.winner.value!)
 
 <style scoped>
 .win {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 30;
   display: flex;
